@@ -1,0 +1,20 @@
+import torch 
+import torch.nn as nn 
+import numpy as np
+from ipdb import set_trace
+
+
+data = np.fromfile('output', dtype=np.complex64)  
+labels = np.fromfile('input', dtype=np.complex64) 
+
+I_train = np.real(data)
+Q_train = np.imag(data)
+I_true = np.real(labels)
+Q_true = np.real(labels) 
+
+data = np.vstack(I_train,Q_train) 
+labels = np.vstack(I_true,Q_true) 
+
+set_trace()
+data.shape
+
